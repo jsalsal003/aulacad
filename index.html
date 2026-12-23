@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23fbf8ef'/%3E%3Cpath d='M7 22l9 4.5 9-4.5V11l-9-4.5L7 11z' fill='%23ff6a1f' stroke='%2314201a' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M7 11l9 4.5 9-4.5L16 6.5z' fill='%23ffd23f' stroke='%2314201a' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M16 15.5V26.5' stroke='%2314201a' stroke-width='1.6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Big+Shoulders+Stencil:wght@700;900&family=Martian+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Big+Shoulders:wght@700;900&family=Martian+Mono:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /* ===================================================================
    AULACAD 3D — con la estética del Taller Virtual (mesa de dibujo:
@@ -21,7 +21,7 @@
   --bg:#e9e3d3; --panel:#fbf8ef; --panel-2:#f3efe4; --line:#cfc6ae; --text:#14201a; --muted:#55605a; --ink:#14201a;
   --accent:#1f5bd0; --accent-2:#fff1c2; --danger:#d7262c; --ok:#1f8a4c; --yellow:#ffd23f; --orange:#ff6a1f;
   --shadow:4px 4px 0 rgba(20,32,26,.2);
-  --display:"Big Shoulders Stencil","Arial Narrow",sans-serif;
+  --display:"Big Shoulders","Arial Narrow",sans-serif;
   --body:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,"Segoe UI",Arial,sans-serif;
   --mono:"Martian Mono",ui-monospace,Consolas,monospace;
   font-family:var(--body);
@@ -33,22 +33,22 @@ button{font:inherit;color:inherit}
 
 /* ---------- barra superior ---------- */
 #topbar{display:flex;align-items:center;gap:8px;height:52px;padding:0 12px;background:var(--panel);border-bottom:2px solid var(--ink);position:relative;z-index:30}
-.home{font-family:var(--mono);font-size:10px;font-weight:600;text-decoration:none;color:var(--muted);border:1px solid var(--line);padding:5px 8px;border-radius:3px;white-space:nowrap}
+.home{font-family:var(--body);font-size:14.5px;font-weight:700;text-decoration:none;color:var(--muted);border:1px solid var(--line);padding:5px 8px;border-radius:3px;white-space:nowrap}
 .home:hover{border-color:var(--ink);color:var(--ink)}
 .brand{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
 .brand h1{font-family:var(--display);font-weight:900;font-size:29px;line-height:1;margin:0;letter-spacing:.02em;text-transform:uppercase}
 .brand h1 span{color:#d38f00}
-.brand small{font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:.06em}
+.brand small{font-family:var(--body);font-size:13px;color:var(--muted);letter-spacing:.02em}
 #designName{margin-left:6px;border:1.5px solid transparent;border-radius:3px;padding:5px 8px;font:inherit;font-weight:700;font-size:15px;width:230px;background:transparent;color:var(--text)}
 #designName:hover{border-color:var(--line)} #designName:focus{outline:none;border-color:var(--ink);background:#fff}
 .spacer{flex:1}
-.tbtn{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--ink);background:var(--panel);border-radius:3px;padding:5px 9px;cursor:pointer;font-family:var(--mono);font-size:10.5px;font-weight:600;white-space:nowrap;line-height:1.3}
+.tbtn{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--ink);background:var(--panel);border-radius:3px;padding:5px 9px;cursor:pointer;font-family:var(--body);font-size:15px;font-weight:700;white-space:nowrap;line-height:1.3}
 .tbtn:hover{background:var(--panel-2)}
 .tbtn.primary{background:var(--yellow);border-color:var(--ink);color:var(--ink);box-shadow:2px 2px 0 var(--ink)}
 .tbtn.primary:hover{background:var(--yellow);transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
 .tbtn.primary:active{transform:translate(2px,2px);box-shadow:none}
 .tbtn svg{width:17px;height:17px}
-#saveState{font-family:var(--mono);font-size:9.5px;color:var(--muted);white-space:nowrap}
+#saveState{font-family:var(--body);font-size:14px;color:var(--muted);white-space:nowrap}
 
 /* ---------- barra de herramientas ---------- */
 #toolbar{display:flex;align-items:center;gap:2px;height:46px;padding:0 10px;background:var(--panel);border-bottom:1.5px solid var(--ink);position:relative;z-index:20}
@@ -58,7 +58,7 @@ button{font:inherit;color:inherit}
 .ibtn.on{background:var(--ink);color:var(--yellow);border-color:var(--ink)}
 .ibtn svg{width:21px;height:21px}
 .sep{width:1px;height:24px;background:var(--line);margin:0 6px}
-[data-tip]:hover::after{content:attr(data-tip);position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:5px;background:var(--ink);color:var(--panel);font-family:var(--mono);font-size:10.5px;font-weight:600;padding:4px 7px;border-radius:2px;white-space:nowrap;z-index:50;pointer-events:none}
+[data-tip]:hover::after{content:attr(data-tip);position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:5px;background:var(--ink);color:var(--panel);font-family:var(--body);font-size:15px;font-weight:700;padding:4px 7px;border-radius:2px;white-space:nowrap;z-index:50;pointer-events:none}
 
 /* ---------- zona principal ---------- */
 #main{flex:1;display:flex;min-height:0}
@@ -80,7 +80,7 @@ button{font:inherit;color:inherit}
 .insp-s{padding:10px 12px;border-bottom:1px dashed var(--line)}
 .insp-s:last-child{border-bottom:none}
 .seg{display:flex;gap:6px}
-.seg button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 4px;border:1.5px solid var(--line);background:#fff;border-radius:3px;cursor:pointer;font-family:var(--mono);font-size:10.5px;font-weight:700}
+.seg button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 4px;border:1.5px solid var(--line);background:#fff;border-radius:3px;cursor:pointer;font-family:var(--body);font-size:15px;font-weight:700}
 .seg button.on{border-color:var(--ink);background:var(--accent-2);box-shadow:2px 2px 0 var(--ink)}
 .seg .sw{width:34px;height:22px;border-radius:2px;border:1px solid rgba(20,32,26,.25)}
 .seg .sw.hole{background:repeating-linear-gradient(45deg,#c9c2b2 0 4px,#f3efe4 4px 8px);border:1px solid #a89f8b}
@@ -96,35 +96,35 @@ button{font:inherit;color:inherit}
 .row input[type=text],.row select{flex:1;min-width:0}
 .insp-s input[type=number],.insp-s input[type=text],.insp-s select{border:1.5px solid var(--line);border-radius:2px;padding:5px 6px;font:inherit;font-size:13px;background:#fff}
 .insp-s input:focus,.insp-s select:focus{outline:none;border-color:var(--ink)}
-.sub{font-family:var(--mono);font-size:9.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin-bottom:6px}
+.sub{font-family:var(--body);font-size:14px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
 .xyz{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
-.xyz label{display:flex;flex-direction:column;font-family:var(--mono);font-size:9.5px;color:var(--muted);gap:2px}
+.xyz label{display:flex;flex-direction:column;font-family:var(--body);font-size:14px;color:var(--muted);gap:2px}
 .xyz input{width:100%}
 .chk{display:flex;align-items:center;gap:8px;cursor:pointer}
 .chk input{accent-color:var(--ink)}
 
 /* etiquetas de medidas */
 #labels{position:absolute;inset:0;pointer-events:none}
-.dim{position:absolute;transform:translate(-50%,-50%);background:var(--panel);border:1.5px solid var(--ink);border-radius:2px;padding:2px 6px;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--ink);white-space:nowrap;box-shadow:2px 2px 0 rgba(20,32,26,.25)}
+.dim{position:absolute;transform:translate(-50%,-50%);background:var(--panel);border:1.5px solid var(--ink);border-radius:2px;padding:2px 6px;font-family:var(--body);font-size:16px;font-weight:700;color:var(--ink);white-space:nowrap;box-shadow:2px 2px 0 rgba(20,32,26,.25)}
 .dim.big{font-size:13px;background:var(--ink);color:var(--yellow);border-color:var(--ink)}
 #dims{position:absolute;inset:0;pointer-events:none;z-index:5}
 .dimbox{position:absolute;transform:translate(-50%,-50%);display:none;white-space:nowrap}
-.dimbox input{width:64px;text-align:center;font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--ink);background:var(--panel);
+.dimbox input{width:64px;text-align:center;font-family:var(--mono);font-size:13.5px;font-weight:700;color:var(--ink);background:var(--panel);
   border:1.5px solid var(--ink);border-radius:2px;padding:3px 4px;box-shadow:2px 2px 0 rgba(20,32,26,.25);pointer-events:none;outline:none}
 .dimbox.edit input{pointer-events:auto;cursor:text;border-color:var(--accent)}
 .dimbox.edit input:hover{border-color:var(--ink)}
 .dimbox.edit input:focus{border-color:var(--ink);background:#fff;box-shadow:0 0 0 3px var(--yellow)}
 .dimbox[data-k=z] input{background:var(--ink);color:var(--yellow);border-color:var(--ink)}
 .dimbox[data-k=z].edit input:focus{background:#fff;color:var(--ink)}
-.dimbox .u{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-weight:700;font-size:11.5px;color:var(--ink);pointer-events:none}
+.dimbox .u{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-weight:700;font-size:13.5px;color:var(--ink);pointer-events:none}
 .dimbox[data-k=r] input{padding-right:14px}
 #selrect{position:absolute;border:1.5px dashed var(--accent);background:rgba(31,91,208,.08);pointer-events:none;display:none}
 #hint{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:9px 16px;border-radius:3px;font-size:14px;pointer-events:none;white-space:nowrap;box-shadow:4px 4px 0 var(--yellow)}
 #alignHint{position:absolute;z-index:12;left:50%;top:12px;transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:8px 16px;border-radius:3px;font-size:13.5px;pointer-events:none;max-width:calc(100% - 24px);text-align:center;box-shadow:4px 4px 0 var(--yellow)}
-#alignHint kbd{background:var(--panel);color:var(--ink);border-radius:2px;padding:0 5px;font-size:11px}
+#alignHint kbd{background:var(--panel);color:var(--ink);border-radius:2px;padding:0 5px;font-size:13px}
 
 /* barra de estado */
-#statusbar{position:absolute;z-index:10;right:14px;bottom:14px;display:flex;gap:14px;align-items:center;background:var(--panel);border:1.5px solid var(--ink);box-shadow:3px 3px 0 rgba(20,32,26,.22);padding:6px 10px;font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--text)}
+#statusbar{position:absolute;z-index:10;right:14px;bottom:14px;display:flex;gap:14px;align-items:center;background:var(--panel);border:1.5px solid var(--ink);box-shadow:3px 3px 0 rgba(20,32,26,.22);padding:6px 10px;font-family:var(--body);font-size:15px;font-weight:700;color:var(--text)}
 #statusbar select{border:1.5px solid var(--line);border-radius:2px;padding:3px 4px;font:inherit;background:#fff}
 #units{color:var(--muted)}
 
@@ -133,16 +133,16 @@ button{font:inherit;color:inherit}
 .pop.show{display:block}
 .pop h4{margin:0 0 8px;font-family:var(--display);font-weight:900;font-size:17px;text-transform:uppercase;letter-spacing:.02em}
 .pop .grid3{display:grid;grid-template-columns:auto repeat(3,1fr);gap:6px;align-items:center}
-.pop button{border:1.5px solid var(--ink);background:var(--panel);border-radius:3px;padding:6px 8px;cursor:pointer;font-family:var(--mono);font-size:10.5px;font-weight:600}
+.pop button{border:1.5px solid var(--ink);background:var(--panel);border-radius:3px;padding:6px 8px;cursor:pointer;font-family:var(--body);font-size:15px;font-weight:700}
 .pop button:hover{background:var(--yellow)}
 .pop .close{float:right;border:none;padding:0 4px;font-size:16px;line-height:1;background:none}
 
 /* biblioteca de formas */
 #library{width:262px;flex:0 0 262px;background:var(--panel);border-left:2px solid var(--ink);overflow:auto;padding:10px 12px 20px}
-#library h3{font-family:var(--mono);font-size:9.5px;font-weight:800;margin:14px 2px 8px;color:var(--muted);text-transform:uppercase;letter-spacing:.14em;display:flex;gap:6px;align-items:center}
+#library h3{font-family:var(--body);font-size:14px;font-weight:700;margin:14px 2px 8px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;display:flex;gap:6px;align-items:center}
 #library h3::after{content:"";flex:1;border-top:1px dashed var(--line)}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.tile{min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 6px;border-radius:3px;border:1.5px solid transparent;cursor:grab;user-select:none;touch-action:none;font-size:11.5px;text-align:center;color:var(--text);background:#fff}
+.tile{min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 6px;border-radius:3px;border:1.5px solid transparent;cursor:grab;user-select:none;touch-action:none;font-size:13px;text-align:center;color:var(--text);background:#fff}
 .tile:hover{background:var(--panel-2);border-color:var(--ink)}
 .tile img{width:56px;height:56px;pointer-events:none}
 
@@ -165,20 +165,20 @@ button{font:inherit;color:inherit}
 .card .ph{display:grid;place-items:center;font-family:var(--display);font-size:44px;font-weight:900;color:var(--ink);background:var(--yellow)}
 .card .meta{padding:7px 9px}
 .card .nm{font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card .dt{font-family:var(--mono);font-size:9.5px;color:var(--muted)}
-.card .del{position:absolute;top:6px;right:6px;border:1.5px solid var(--danger);background:var(--panel);border-radius:3px;padding:3px 6px;cursor:pointer;color:var(--danger);font-family:var(--mono);font-size:10px;font-weight:700;display:none}
+.card .dt{font-family:var(--body);font-size:14px;color:var(--muted)}
+.card .del{position:absolute;top:6px;right:6px;border:1.5px solid var(--danger);background:var(--panel);border-radius:3px;padding:3px 6px;cursor:pointer;color:var(--danger);font-family:var(--body);font-size:14.5px;font-weight:700;display:none}
 .card:hover .del,.card .del.sure{display:block}
 .card .del.sure{background:var(--danger);color:#fff}
 .card.cur{border-width:2px;box-shadow:4px 4px 0 var(--yellow)}
 .help-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}
 .help-grid div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted var(--line);padding:3px 0}
-kbd{background:#fff;border:1px solid var(--muted);border-bottom-width:2px;border-radius:3px;padding:0 5px;font-family:var(--mono);font-size:10.5px;white-space:nowrap}
+kbd{background:#fff;border:1px solid var(--muted);border-bottom-width:2px;border-radius:3px;padding:0 5px;font-family:var(--mono);font-size:12.5px;white-space:nowrap}
 .radio{display:flex;flex-direction:column;gap:8px;margin:6px 0 14px}
 .radio label{display:flex;gap:8px;align-items:center;cursor:pointer}
 .radio input{accent-color:var(--ink)}
 .warn{background:#fff1c2;border:1.5px dashed #c99a1a;padding:8px 10px;font-size:13px;margin-top:10px}
 .field{display:flex;flex-direction:column;gap:4px;margin-top:6px}
-.field span{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.field span{font-family:var(--body);font-size:14.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.02em}
 .field input{border:1.5px solid var(--ink);border-radius:2px;padding:7px 8px;font:inherit;background:#fff}
 
 #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--panel);padding:10px 16px;border-radius:3px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:200;max-width:80vw;text-align:center;box-shadow:4px 4px 0 var(--yellow)}
@@ -202,8 +202,27 @@ kbd{background:#fff;border:1px solid var(--muted);border-bottom-width:2px;border
   #library{width:210px;flex-basis:210px}
 }
 @media (max-width: 760px){
-  #btnExport span.lbl,#saveState,.home{display:none}
+  #btnExport span.lbl,#saveState{display:none}
   #designName{width:110px}
+}
+/* «Aa Lectura» agranda las barras y los paneles; el dibujo 3D se queda como está */
+#topbar,#toolbar,#library,#inspector,#statusbar,#hint,#alignHint,.pop,.dlg,#toast{zoom:var(--zoom,1)}
+html[data-letra="2"] #topbar .lbl,html[data-letra="3"] #topbar .lbl,html[data-letra="3"] #saveState{display:none}
+/* con el dedo: la biblioteca se desliza a lo largo y las formas se sacan arrastrando hacia el plano */
+@media (pointer:coarse){ .tile{touch-action:pan-y} }
+/* móvil en vertical: la biblioteca pasa a una tira debajo, para que el plano tenga sitio */
+@media (max-width:760px) and (orientation:portrait){
+  #topbar{height:auto;flex-wrap:wrap;padding:6px 8px;gap:6px}
+  #topbar .spacer{display:none}
+  #toolbar{overflow-x:auto} #toolbar .ibtn{flex:none}
+  #main{flex-direction:column}
+  #viewport{flex:1 1 0;min-height:0}
+  #library{width:auto;flex:0 0 auto;border-left:0;border-top:2px solid var(--ink);display:flex;align-items:center;gap:6px;overflow-x:auto;overflow-y:hidden;padding:6px 8px}
+  #library h3{writing-mode:vertical-rl;transform:rotate(180deg);margin:0;font-size:13px} #library h3::after,#library > p{display:none}
+  .tiles{display:flex} .tile{width:78px;flex:none;touch-action:pan-x}
+  #viewbtns{top:112px;gap:4px;left:10px}
+  #inspector{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:42%}
+  #statusbar{right:8px;bottom:8px} #inspector:not([hidden]) ~ #statusbar{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 @media (max-width: 1440px){ .brand small,#btnDesigns .lbl,#btnImport .lbl{display:none} }
@@ -223,6 +242,7 @@ kbd{background:#fff;border:1px solid var(--muted);border-bottom-width:2px;border
     <button class="tbtn" id="btnSave" data-icon="save" title="Guardar archivo (.aulacad.json)"><span class="lbl">Guardar archivo</span></button>
     <button class="tbtn" id="btnImport" data-icon="import" title="Importar STL"><span class="lbl">Importar STL</span></button>
     <button class="tbtn primary" id="btnExport" data-icon="export" title="Exportar STL para imprimir"><span class="lbl">Exportar STL</span></button>
+    <div id="lectura" data-clase="tbtn"></div>
     <button class="tbtn" id="btnFull" data-icon="full" title="Pantalla completa"></button>
     <button class="tbtn" id="btnHelp" data-icon="help" title="Ayuda"></button>
   </header>
@@ -354,6 +374,68 @@ kbd{background:#fff;border:1px solid var(--muted);border-bottom-width:2px;border
 <div id="toast"></div>
 <div id="busy"><div><i></i><span id="busyMsg">Calculando…</span></div></div>
 
+<script>
+/* ===========================================================================
+   LABORATORIO y MATERIAL DETECTIVES · ayudas de lectura (botón «Aa Lectura»)
+   Tamaño de letra (tres pasos), letra fácil (más espacio, sin letra manuscrita) y ritmo tranquilo.
+   Se recuerda solo en este navegador (clave labmat_lectura) y vale para las dos páginas.
+   © 2026 Juan Salguero Salguero · CC BY-NC-SA 4.0
+   =========================================================================== */
+(function () {
+  'use strict';
+  const KEY = 'labmat_lectura', H = document.documentElement;
+  let A = { letra: 1, facil: false, calma: false };
+  try { const g = JSON.parse(localStorage.getItem(KEY)); if (g) A = { letra: [1, 2, 3].includes(g.letra) ? g.letra : 1, facil: !!g.facil, calma: !!g.calma }; } catch (e) { /* sin almacenamiento */ }
+  const est = document.createElement('style');
+  est.textContent = `
+    html[data-letra="2"]{--zoom:1.15} html[data-letra="3"]{--zoom:1.32}
+    html.facil{--hand:var(--body)}
+    html.facil body{letter-spacing:.035em;word-spacing:.14em;line-height:1.55}
+    html.facil .t2,html.facil p,html.facil small{line-height:1.45!important}
+    html.facil .consigna,html.facil .falta,html.facil .vista-frase,html.facil .hipotesis h3,html.facil .titulo .que,html.facil .rango b{font-size:1.1rem;font-weight:700}
+    .lect{position:relative}
+    .lect-panel{position:absolute;right:0;top:calc(100% + .5rem);z-index:80;width:21rem;max-width:calc(100vw - 1.4rem);background:#fbf8ef;color:#14201a;border:2px solid #14201a;border-radius:.4rem;padding:1rem;box-shadow:0 .8rem 2rem rgba(0,0,0,.35);display:flex;flex-direction:column;gap:.9rem;white-space:normal;text-align:left}
+    .lect-panel[hidden]{display:none}
+    .lect-panel fieldset{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+    .lect-panel legend{font-weight:700;font-size:1.05rem;margin-bottom:.4rem;padding:0}
+    .lect-panel button{border:2px solid #14201a;background:#fff;color:#14201a;border-radius:.3rem;cursor:pointer;padding:.4rem;font-weight:700;line-height:1.1}
+    .lect-panel button[aria-pressed=true]{background:#ffd23f}
+    .lect-panel fieldset button{min-height:3.4rem}
+    .lect-panel .op-l{display:grid;grid-template-columns:3.1rem 1fr;gap:.2rem .8rem;align-items:center;text-align:left;padding:.55rem .7rem;font-size:1.05rem}
+    .lect-panel .op-l small{grid-column:2;font-size:.95rem;font-weight:400;line-height:1.3}
+    .lect-panel .op-l i{width:3rem;height:1.6rem;border:2px solid #14201a;border-radius:1rem;background:#d9d4c3;position:relative;grid-row:1/3}
+    .lect-panel .op-l i::after{content:"";position:absolute;left:.12rem;top:.12rem;width:1.1rem;height:1.1rem;border-radius:50%;background:#14201a;transition:transform .25s}
+    .lect-panel .op-l[aria-pressed=true] i{background:#3fbf77}
+    .lect-panel .op-l[aria-pressed=true] i::after{transform:translateX(1.4rem)}
+    @media (max-width:760px){.lect-panel{position:fixed;left:.7rem;right:.7rem;top:4rem;width:auto}}`;
+  document.head.appendChild(est);
+  function pon() {
+    H.dataset.letra = A.letra; H.classList.toggle('facil', A.facil); H.classList.toggle('tranquilo', A.calma);
+    document.querySelectorAll('.lect-panel [data-letra]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.letra === A.letra));
+    document.querySelectorAll('.lect-panel [data-op]').forEach(b => b.setAttribute('aria-pressed', A[b.dataset.op]));
+  }
+  pon();
+  const caja = document.getElementById('lectura'); if (!caja) return;
+  caja.className = 'lect';
+  caja.innerHTML = `<button class="${caja.dataset.clase || 'bt'}" id="bLectura" aria-expanded="false" title="Tamaño de letra y ayudas para leer · Reading options">Aa Lectura</button>
+    <div class="lect-panel" hidden><fieldset><legend>Tamaño de letra</legend><button data-letra="1" style="font-size:1rem">Aa<br>Normal</button><button data-letra="2" style="font-size:1.12rem">Aa<br>Grande</button><button data-letra="3" style="font-size:1.24rem">Aa<br>Mayor</button></fieldset>
+    <button class="op-l" data-op="facil"><i></i>Letra fácil<small>Más espacio entre letras y líneas, y sin letra manuscrita</small></button>
+    <button class="op-l" data-op="calma"><i></i>Ritmo tranquilo<small>Las animaciones y la cinta van más despacio</small></button></div>`;
+  const bot = caja.querySelector('#bLectura'), pan = caja.querySelector('.lect-panel');
+  const abre = si => { pan.hidden = !si; bot.setAttribute('aria-expanded', si); };
+  bot.addEventListener('click', ev => { ev.stopPropagation(); abre(pan.hidden); });
+  pan.addEventListener('click', ev => {
+    ev.stopPropagation(); const b = ev.target.closest('button'); if (!b) return;
+    if (b.dataset.letra) A.letra = +b.dataset.letra; else A[b.dataset.op] = !A[b.dataset.op];
+    try { localStorage.setItem(KEY, JSON.stringify(A)); } catch (e) { /* nada */ }
+    pon(); window.dispatchEvent(new Event('resize'));
+  });
+  document.addEventListener('click', () => abre(false));
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !pan.hidden) { abre(false); bot.focus(); } });
+  pon();
+})();
+
+</script>
 <script>
 /* three.js r159 — MIT License — https://threejs.org */
 void 0,
@@ -1709,18 +1791,23 @@ function updateGizmo() {
   }
   gizmo.visible = !(drag && (drag.type === 'move'));
 }
-function pickHandle(mx, my) {
+/* `dedo`: al tocar con el dedo hace falta más margen que con el ratón */
+function pickHandle(mx, my, dedo) {
   if (!handles.length || !gizmo.visible) return null;
   updateGizmo();
   gizmo.updateMatrixWorld(true);
   setRay(mx, my);
   const objs = handles.filter(h => h.obj.visible).map(h => h.obj);
   const hits = raycaster.intersectObjects(objs, true);
+  if (!hits.length) return null;
+  // Encima de la propia pieza el tirador solo cuenta donde se ve dibujado: si no, en las piezas pequeñas
+  // los márgenes lo tapan todo y al querer moverla se le cambia el tamaño.
+  const over = pickObject(mx, my), encima = !dedo && over && selection.includes(over.object.userData.node);
   let rot = null;
   for (const hit of hits) {
     let o = hit.object;
     while (o && !o.userData.h) o = o.parent;
-    if (!o) continue;
+    if (!o || (encima && (hit.object.material === HM.pick || hit.object.isLineSegments))) continue;
     if (o.userData.h.kind !== 'rot') return o.userData.h; // los tiradores pequeños tienen prioridad
     if (!rot) rot = o.userData.h;
   }
@@ -2022,7 +2109,7 @@ canvas.addEventListener('pointerdown', e => {
     if (ah && selection.includes(ah.object.userData.node)) { alignSetKey(ah.object.userData.node); drag = { type: 'none' }; return; }
     exitAlign();   // pinchar fuera: se sale del modo alinear y sigue como un clic normal
   }
-  const h = pickHandle(mx, my);
+  const h = pickHandle(mx, my, e.pointerType === 'touch');
   if (h) { startHandle(h, mx, my, e); return; }
   const hit = pickObject(mx, my);
   if (hit) {
@@ -2156,6 +2243,16 @@ window.addEventListener('pointerup', e => {
   drag = null;
   gizmo.visible = true;
   dirty = true;
+});
+
+// el sistema interrumpe el gesto (un aviso, otra ventana): no dejar nada a medias
+window.addEventListener('pointercancel', e => {
+  pointers.delete(e.pointerId);
+  if (placing) { cancelPlacing(); return; }
+  if (!drag) return;
+  if (drag.type === 'handle') endHandle(); else if (drag.changed) commit();
+  $('#selrect').style.display = 'none';
+  drag = null; gizmo.visible = true; dirty = true;
 });
 
 canvas.addEventListener('wheel', e => {
@@ -2383,8 +2480,9 @@ function cloneNode(n) {
   eachNode([c], x => { x.id = newId(); });
   return c;
 }
+const hayBloqueadas = () => { if (!selection.some(n => n.locked)) return false; toast('Está bloqueada: desbloquéala antes (Ctrl+L)'); return true; };
 function del() {
-  if (!selection.length) return;
+  if (!selection.length || hayBloqueadas()) return;
   const s = new Set(selection);
   for (const n of selection) if (n.kind === 'prim') disposeGeo(n);
   nodes = nodes.filter(n => !s.has(n));
@@ -2426,11 +2524,12 @@ function duplicate() {
 }
 function selectAll() { setSelection(nodes.filter(n => !n.hidden)); }
 function setHole(v) {
-  if (!selection.length) return;
+  if (!selection.length || hayBloqueadas()) return;
   selection.forEach(n => { n.hole = v; });
   rebuildScene(); commit();
 }
 function setColor(c) {
+  if (hayBloqueadas()) return;
   selection.forEach(n => { n.color = c; n.hole = false; if (n.kind === 'group') n.multicolor = false; });
   rebuildScene(); commit();
 }
@@ -2450,7 +2549,7 @@ function hideSel() {
 }
 function showAll() { let c = 0; nodes.forEach(n => { if (n.hidden) { n.hidden = false; c++; } }); if (c) { rebuildScene(); commit(); } }
 function dropToPlane() {
-  if (!selection.length) return;
+  if (!selection.length || hayBloqueadas()) return;
   selection.forEach(n => { const b = worldBox(n); n.pos[2] = r4(n.pos[2] - b.min.z); applyTransform(n); });
   commit(); updateInspectorValues();
 }
@@ -2505,7 +2604,7 @@ function ungroup() {
   rebuildScene(); setSelection(out); commit();
 }
 function mirror(axis) {
-  if (!selection.length) return;
+  if (!selection.length || hayBloqueadas()) return;
   const c = selBox().getCenter(V());
   const sc = [1, 1, 1]; sc[axis] = -1;
   const S = new THREE.Matrix4().makeTranslation(c.x, c.y, c.z)
@@ -2664,8 +2763,10 @@ function restore(s) {
   setSelection(nodes.filter(n => ids.includes(n.id)));
   scheduleSave();
 }
-function undo() { if (!undoStack.length) return; redoStack.push(current); current = undoStack.pop(); restore(current); updateToolbar(); }
-function redo() { if (!redoStack.length) return; undoStack.push(current); current = redoStack.pop(); restore(current); updateToolbar(); }
+// lo que aún no se había apuntado (flechas, un deslizador a medias) se apunta antes, para que Ctrl+Z quite justo eso
+function flush() { if (placing) cancelPlacing(); clearTimeout(nudge.t); commit(); }
+function undo() { if (drag) return; flush(); if (!undoStack.length) return; redoStack.push(current); current = undoStack.pop(); restore(current); updateToolbar(); }
+function redo() { if (drag) return; flush(); if (!redoStack.length) return; undoStack.push(current); current = redoStack.pop(); restore(current); updateToolbar(); }
 
 /* ===================================================================
    INSPECTOR (panel de propiedades)
@@ -2736,12 +2837,14 @@ function buildInspector() {
   for (const el of $$('[data-pn]', insp)) {
     el.onchange = () => {
       const k = el.dataset.pn, def = Shapes.defs[single.type].params.find(p => p.k === k);
+      if (el.value.trim() === '' || !isFinite(+el.value)) { el.value = single.params[k]; return; }
       const v = clamp(+el.value, def.min, def.max);
-      single.params[k] = v; $(`[data-p="${k}"]`, insp).value = v;
+      el.value = v; single.params[k] = v; $(`[data-p="${k}"]`, insp).value = v;
       disposeGeo(single); refreshMesh(single); commit(); updateInspectorValues();
     };
   }
-  for (const el of $$('[data-f]', insp)) { inspFields[el.dataset.f] = el; el.onchange = () => onField(el.dataset.f, +String(el.value).replace(',', '.')); }
+  for (const el of $$('[data-f]', insp)) { inspFields[el.dataset.f] = el; el.onchange = () => onField(el.dataset.f, el.value.trim() === '' ? NaN : +String(el.value).replace(',', '.')); }
+  if (selection.some(n => n.locked)) $$('input, select, textarea, .swatches button, #iSolid, #iHole', insp).forEach(x => { x.disabled = true; });
   updateInspectorValues();
 }
 function escapeHtml(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
@@ -2985,12 +3088,31 @@ function saveLocal() {
     if (!storageWarned) { storageWarned = true; toast('El navegador no tiene espacio: guarda el diseño con «Guardar archivo»'); }
   }
 }
+/* se queda solo con las piezas completas: un archivo estropeado no debe bloquear el programa */
+function validNodes(list, meshes) {
+  const nums = (a, n) => Array.isArray(a) && a.length === n && a.every(Number.isFinite);
+  return list.filter(n => {
+    if (!n || !nums(n.pos, 3) || !nums(n.quat, 4) || !nums(n.scale, 3)) return false;
+    if (!n.id) n.id = newId();
+    if (n.kind === 'prim') {
+      if (!Shapes.defs[n.type] || !nums(n.size, 3)) return false;
+      n.params = Object.assign(Shapes.defaults(n.type), n.params);
+      return true;
+    }
+    if (n.kind === 'mesh') return !!(meshes[n.meshRef] || meshStore[n.meshRef]);
+    if (n.kind !== 'group' || !Array.isArray(n.children)) return false;
+    n.children = validNodes(n.children, meshes);
+    return n.children.length > 0;
+  });
+}
 function loadData(text, newDesign) {
   const d = JSON.parse(text);
   if (!d || d.app !== 'AulaCAD3D' || !Array.isArray(d.nodes)) throw new Error('formato');
+  const buenos = validNodes(d.nodes, d.meshes || {}), faltan = d.nodes.length - buenos.length;
+  if (faltan) setTimeout(() => toast('El archivo tenía ' + faltan + ' pieza(s) estropeada(s) que no se han podido cargar'), 400);
   Object.assign(meshStore, d.meshes || {});
   eachNode(nodes, n => disposeGeo(n));
-  nodes = d.nodes;
+  nodes = buenos;
   designName = d.name || 'Diseño sin nombre';
   snap = d.snap ?? 1; planeSize = d.plane || 200;
   $('#snapSel').value = String(snap); $('#planeSel').value = String(planeSize);
@@ -3008,6 +3130,8 @@ function loadData(text, newDesign) {
   }, 30);
 }
 function openDesign(id) {
+  if (designId) flush();
+  if (saveTimer) saveLocal();
   const t = lsGet('d:' + id);
   if (!t) { toast('No se encontró el diseño'); return; }
   if (saveTimer) saveLocal();
@@ -3015,6 +3139,7 @@ function openDesign(id) {
   try { loadData(t, false); lsSet('last', id); } catch (e) { toast('No se pudo abrir el diseño'); }
 }
 function newDesign() {
+  if (designId) flush();
   if (saveTimer) saveLocal();
   eachNode(nodes, n => disposeGeo(n));
   nodes = []; selection = []; undoStack = []; redoStack = []; dupMemo = null; current = '[]';
@@ -3026,6 +3151,7 @@ function newDesign() {
   saveLocal();
 }
 function saveFile() {
+  flush();
   if (saveTimer) saveLocal();
   download(new Blob([designData()], { type: 'application/json' }), safeName(designName) + '.aulacad.json');
   toast('Archivo guardado en Descargas');
@@ -3074,6 +3200,7 @@ $('#btnDesigns').onclick = () => {
 
 /* ---------- exportar STL ---------- */
 $('#btnExport').onclick = () => {
+  flush();
   $('#expName').value = safeName(designName);
   const opt = $('#expSelOpt');
   opt.disabled = !selection.length;
@@ -3230,7 +3357,7 @@ function buildLibrary() {
     }
   }
   const tip = document.createElement('p');
-  tip.style.cssText = 'font-size:12px;color:#6b7785;line-height:1.45;margin:16px 2px 0';
+  tip.style.cssText = 'font-size:13px;color:#55605a;line-height:1.45;margin:16px 2px 0';
   tip.innerHTML = 'Consejo: para hacer un hueco, pon un <b>agujero</b> sobre un sólido, selecciona los dos y pulsa <b>Agrupar</b> (Ctrl+G).';
   lib.appendChild(tip);
 }
@@ -3300,7 +3427,7 @@ function init() {
 }
 init();
 // acceso para depuración desde la consola
-window.AulaCAD = { get nodes() { return nodes; }, get selection() { return selection; }, get alignMode() { return alignMode; }, makePrim, rebuildScene, setSelection, commit,
+window.AulaCAD = { defs: Shapes.defs, get nodes() { return nodes; }, get selection() { return selection; }, get alignMode() { return alignMode; }, makePrim, rebuildScene, setSelection, commit, pick: pickHandle, over: pickObject,
   group, ungroup, mirror, align, duplicate, undo, redo, buildSTL, parseSTL, nodeGeo, worldBox, view, project,
   get handles() { updateGizmo(); return handles; },
   add(n) { nodes.push(n); rebuildScene(); return n; } };
