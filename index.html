@@ -29,7 +29,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--text);overflow:hidden}
 button{font:inherit;color:inherit}
-#app{display:flex;flex-direction:column;height:100vh}
+#app{display:flex;flex-direction:column;height:100vh;height:100dvh}
 
 /* ---------- barra superior ---------- */
 #topbar{display:flex;align-items:center;gap:8px;height:52px;padding:0 12px;background:var(--panel);border-bottom:2px solid var(--ink);position:relative;z-index:30}
@@ -210,17 +210,56 @@ kbd{background:#fff;border:1px solid var(--muted);border-bottom-width:2px;border
 html[data-letra="2"] #topbar .lbl,html[data-letra="3"] #topbar .lbl,html[data-letra="3"] #saveState{display:none}
 /* con el dedo: la biblioteca se desliza a lo largo y las formas se sacan arrastrando hacia el plano */
 @media (pointer:coarse){ .tile{touch-action:pan-y} }
+.ibtn.txt{width:auto;padding:0 9px;font-weight:700;font-size:14px;border-color:var(--line)}
+#dedoCancelar{position:absolute;z-index:13;left:50%;bottom:14px;transform:translateX(-50%)}
+#dedoCancelar[hidden]{display:none}
+@media (pointer:coarse){
+  #topbar{height:auto;min-height:52px;flex-wrap:wrap;padding:5px 10px;gap:6px}
+  #saveState{display:none}
+  .home,.tbtn{min-height:40px;min-width:40px;justify-content:center} .home{display:inline-flex;align-items:center}
+  #designName{min-height:40px;flex:1 1 90px;min-width:0;max-width:230px}
+  #toolbar{height:auto;min-height:48px;flex-wrap:wrap;padding:3px 8px;gap:3px}
+  .ibtn{width:42px;height:40px} #viewbtns .ibtn{width:42px;height:42px} .ibtn.txt{width:auto} .insp-h .ibtn{width:40px;height:38px}
+  /* el nombre del botón se ve al tocarlo y se va solo */
+  [data-tip]:hover::after{animation:tipfuera 1.4s forwards}
+  .insp-h .t{cursor:pointer;padding:6px 0} .insp-h .t::after{content:" ▾";color:var(--muted)} #inspector.plegado .insp-h .t::after{content:" ▴"}
+  #inspector.plegado .insp-s:not(:has(.seg)){display:none} #inspector.plegado .swatches{display:none} #inspector.plegado .insp-s{padding:6px 10px} #inspector.plegado .seg .sw{display:none} #inspector.plegado .seg button{min-height:38px;justify-content:center}
+  .insp-s input[type=number],.insp-s input[type=text],.insp-s select,#statusbar select{min-height:38px} .row input[type=number]{width:74px}
+  .row input[type=range]{height:34px}
+  .dimbox input{width:78px;min-height:36px}
+  .pop button{min-height:42px} .pop .close{min-width:42px}
+  .dlg header .x{width:42px;height:42px} .card .del{display:block;min-height:36px;padding:3px 10px}
+  .radio label{min-height:36px}
+}
+@keyframes tipfuera{0%,75%{opacity:1}100%{opacity:0;visibility:hidden}}
+/* móvil en horizontal: todo más bajo y los botones de la vista en fila junto al cubo */
+@media (pointer:coarse) and (max-height:480px){
+  #topbar{flex-wrap:nowrap;min-height:46px;padding:3px 8px;overflow-x:auto} #topbar > *{flex:none} #topbar #designName{flex:1 0 80px} #topbar .spacer{display:none} #topbar .tbtn .lbl,#btnExport span.lbl{display:none}
+  .brand h1{font-size:22px} #btnFull{display:none}
+  #toolbar{flex-wrap:nowrap;overflow-x:auto;min-height:44px;padding:1px 8px} #toolbar .ibtn{flex:none;width:39px} #toolbar .ibtn.txt{width:auto;padding:0 7px} #toolbar .sep,#toolbar .spacer{display:none} #hint{bottom:72px}
+  #viewbtns{top:14px;left:124px;flex-direction:row;gap:4px} #viewbtns .ibtn{width:40px;height:40px}
+  #viewbtns [data-tip]:hover::after{top:100%;left:50%;transform:translateX(-50%);margin:5px 0 0}
+  #library{width:164px;flex-basis:164px;padding:4px 8px 12px} .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #inspector{top:auto;bottom:8px;right:8px;width:236px;max-height:calc(100% - 66px)}
+  #inspector:not([hidden]) ~ #statusbar{display:none}
+  .dlg{max-height:96dvh}
+}
+@media (max-width:520px){ .help-grid{grid-template-columns:minmax(0,1fr)} .help-grid div span:last-child{text-align:right} #statusbar{gap:8px;font-size:13px;padding:4px 7px} #hint{font-size:14px;max-width:calc(100% - 16px)} }
 /* móvil en vertical: la biblioteca pasa a una tira debajo, para que el plano tenga sitio */
 @media (max-width:760px) and (orientation:portrait){
   #topbar{height:auto;flex-wrap:wrap;padding:6px 8px;gap:6px}
   #topbar .spacer{display:none}
-  #toolbar{overflow-x:auto} #toolbar .ibtn{flex:none}
+  #toolbar .spacer,#toolbar .sep{display:none}
+  #topbar .tbtn{min-width:38px;padding:5px 7px} #topbar{gap:5px}
+  #toolbar{gap:2px;padding:3px 6px} #toolbar .ibtn{width:36px;height:38px} #toolbar .ibtn.txt{width:auto;padding:0 6px;font-size:13.5px}
+  #statusbar label{white-space:nowrap} #hint{bottom:70px}
   #main{flex-direction:column}
   #viewport{flex:1 1 0;min-height:0}
   #library{width:auto;flex:0 0 auto;border-left:0;border-top:2px solid var(--ink);display:flex;align-items:center;gap:6px;overflow-x:auto;overflow-y:hidden;padding:6px 8px}
   #library h3{writing-mode:vertical-rl;transform:rotate(180deg);margin:0;font-size:13px} #library h3::after,#library > p{display:none}
   .tiles{display:flex} .tile{width:78px;flex:none;touch-action:pan-x}
-  #viewbtns{top:112px;gap:4px;left:10px}
+  #viewbtns{top:14px;left:124px;flex-direction:row;gap:4px;flex-wrap:wrap}
+  #viewbtns [data-tip]:hover::after{top:100%;left:50%;transform:translateX(-50%);margin:5px 0 0}
   #inspector{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:42%}
   #statusbar{right:8px;bottom:8px} #inspector:not([hidden]) ~ #statusbar{display:none}
 }
@@ -255,6 +294,9 @@ html[data-letra="2"] #topbar .lbl,html[data-letra="3"] #topbar .lbl,html[data-le
     <div class="sep"></div>
     <button class="ibtn" id="tUndo" data-icon="undo" data-tip="Deshacer (Ctrl+Z)"></button>
     <button class="ibtn" id="tRedo" data-icon="redo" data-tip="Rehacer (Ctrl+Y)"></button>
+    <button class="ibtn txt solo-dedo" id="tVarias" title="Seleccionar varias formas">Varias</button>
+    <button class="ibtn txt solo-dedo" id="tProp" title="Estirar sin deformar">Proporción</button>
+    <button class="ibtn txt solo-dedo" id="tBajar" title="Bajar la forma al plano">Al plano</button>
     <div class="spacer"></div>
     <button class="ibtn" id="tShowAll" data-icon="eye" data-tip="Mostrar todo (Ctrl+Mayús+H)"></button>
     <div class="sep"></div>
@@ -278,8 +320,9 @@ html[data-letra="2"] #topbar .lbl,html[data-letra="3"] #topbar .lbl,html[data-le
         <button class="ibtn" id="vOrtho" data-icon="ortho" data-tip="Vista ortográfica / perspectiva"></button>
       </div>
       <div id="inspector" hidden></div>
-      <div id="hint">Arrastra una forma de la derecha hasta el plano de trabajo</div>
-      <div id="alignHint" style="display:none">Pulsa un <b>punto negro</b> para alinear · Pincha una figura para dejarla <b>fija</b> · <kbd>Esc</kbd> para terminar</div>
+      <div id="hint"><span class="solo-raton">Arrastra una forma de la derecha hasta el plano de trabajo</span><span class="solo-dedo">Toca una forma y luego toca el plano</span></div>
+      <button class="tbtn primary solo-dedo" id="dedoCancelar" hidden>✕ Cancelar</button>
+      <div id="alignHint" style="display:none">Pulsa un <b>punto negro</b> para alinear · Pincha una figura para dejarla <b>fija</b><span class="solo-raton"> · <kbd>Esc</kbd> para terminar</span></div>
       <div class="pop" id="popMirror">
         <button class="close" data-close>×</button><h4>Reflejar (dar la vuelta) la selección</h4>
         <div style="display:flex;gap:8px">
@@ -287,7 +330,7 @@ html[data-letra="2"] #topbar .lbl,html[data-letra="3"] #topbar .lbl,html[data-le
         </div>
       </div>
       <div id="statusbar">
-        <label>Ajustar rejilla
+        <label><span class="solo-raton">Ajustar rejilla</span><span class="solo-dedo">Rejilla</span>
           <select id="snapSel">
             <option value="0">No</option><option value="0.1">0,1 mm</option><option value="0.25">0,25 mm</option>
             <option value="0.5">0,5 mm</option><option value="1" selected>1 mm</option><option value="2">2 mm</option>
@@ -336,8 +379,19 @@ html[data-letra="2"] #topbar .lbl,html[data-letra="3"] #topbar .lbl,html[data-le
     <b>Haz clic</b> (sin arrastrar) en un cuadradito, en el cono o en una flecha para <b>escribir la medida exacta</b> en las reglas (Intro aplica, Tab pasa a la siguiente).<br>
     <b>3.</b> Convierte formas en <b>Agujero</b> y <b>agrúpalas</b> (Ctrl+G) con un sólido para hacer huecos.<br>
     <b>4.</b> Cuando termines, pulsa <b>Exportar STL</b> y lleva el archivo al programa de la impresora 3D (Cura, PrusaSlicer…).</p>
-    <h4>Ratón y teclado</h4>
-    <div class="help-grid">
+    <h4 class="solo-dedo">Con el dedo</h4>
+    <div class="help-grid solo-dedo">
+      <div><span>Poner una forma</span><span>Tócala y toca el plano, o arrástrala</span></div>
+      <div><span>Girar la vista</span><span>Un dedo en un sitio vacío</span></div>
+      <div><span>Desplazar y acercar</span><span>Dos dedos</span></div>
+      <div><span>Mover una forma</span><span>Arrástrala</span></div>
+      <div><span>Seleccionar varias</span><span>Botón <b>Varias</b> y tócalas, o un recuadro</span></div>
+      <div><span>Estirar sin deformar</span><span>Botón <b>Proporción</b></span></div>
+      <div><span>Escribir medidas</span><span>Toca un cuadradito, el cono o una flecha</span></div>
+      <div><span>Plegar el panel de la forma</span><span>Toca su nombre</span></div>
+    </div>
+    <h4 class="solo-raton">Ratón y teclado</h4>
+    <div class="help-grid solo-raton">
       <div><span>Girar la vista</span><span><kbd>Clic derecho</kbd> + arrastrar · o <kbd>Ctrl</kbd> + arrastrar</span></div>
       <div><span>Desplazar la vista</span><span><kbd>Mayús</kbd>+<kbd>Clic derecho</kbd> o rueda pulsada</span></div>
       <div><span>Zoom</span><span>Rueda / dos dedos en el panel táctil</span></div>
@@ -417,7 +471,7 @@ html[data-letra="2"] #topbar .lbl,html[data-letra="3"] #topbar .lbl,html[data-le
   pon();
   const caja = document.getElementById('lectura'); if (!caja) return;
   caja.className = 'lect';
-  caja.innerHTML = `<button class="${caja.dataset.clase || 'bt'}" id="bLectura" aria-expanded="false" title="Tamaño de letra y ayudas para leer · Reading options">Aa Lectura</button>
+  caja.innerHTML = `<button class="${caja.dataset.clase || 'bt'}" id="bLectura" aria-expanded="false" title="Tamaño de letra y ayudas para leer · Reading options">Aa <span class="lect-t">Lectura</span></button>
     <div class="lect-panel" hidden><fieldset><legend>Tamaño de letra</legend><button data-letra="1" style="font-size:1rem">Aa<br>Normal</button><button data-letra="2" style="font-size:1.12rem">Aa<br>Grande</button><button data-letra="3" style="font-size:1.24rem">Aa<br>Mayor</button></fieldset>
     <button class="op-l" data-op="facil"><i></i>Letra fácil<small>Más espacio entre letras y líneas, y sin letra manuscrita</small></button>
     <button class="op-l" data-op="calma"><i></i>Ritmo tranquilo<small>Las animaciones y la cinta van más despacio</small></button></div>`;
@@ -433,6 +487,59 @@ html[data-letra="2"] #topbar .lbl,html[data-letra="3"] #topbar .lbl,html[data-le
   document.addEventListener('click', () => abre(false));
   document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !pan.hidden) { abre(false); bot.focus(); } });
   pon();
+})();
+
+</script>
+<script>
+/* ===========================================================================
+   TALLER VIRTUAL · móviles y tabletas
+   Pone html.tactil cuando se maneja con el dedo (pointer: coarse) y arregla lo que es común a todas las
+   herramientas: letra de las casillas (el iPhone amplía la página si es menor de 16 px), altura real de la
+   pantalla con el teclado abierto (--alto) y archivos que el móvil no deja elegir por la extensión.
+   En portátiles y Chromebooks (ratón o panel táctil) no cambia nada.
+   © 2026 Juan Salguero Salguero · CC BY-NC-SA 4.0
+   =========================================================================== */
+(function () {
+  'use strict';
+  const H = document.documentElement, dedo = matchMedia('(pointer:coarse)');
+  const est = document.createElement('style');
+  est.textContent = `
+    html.tactil{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:rgba(255,210,63,.45)}
+    html.tactil,html.tactil body{overscroll-behavior:none}
+    :where(html.tactil) :where(button,a,label,summary,[role=button]){touch-action:manipulation}
+    html.tactil button,html.tactil [role=button],html.tactil .tile{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+    html.tactil input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),html.tactil select,html.tactil textarea{font-size:max(16px,1em)}
+    html.tactil input[type=checkbox],html.tactil input[type=radio]{min-width:1.35rem;min-height:1.35rem}
+    @media (max-width:520px){html.tactil .lect-t,html.tactil #btnFull,html.tactil #bPantalla{display:none!important}}
+    html:not(.tactil) .solo-dedo{display:none!important}
+    html.tactil .solo-raton{display:none!important}`;
+  document.head.appendChild(est);
+  const meta = document.querySelector('meta[name=viewport]');
+  const T = window.Tactil = { get si() { return dedo.matches; } };
+  /* «haz clic», «Intro», «Esc»… dicho para quien toca la pantalla */
+  T.texto = t => !dedo.matches || !t ? t : String(t).replace(/Haz clic en un/g, 'Toca un').replace(/<b>R<\/b> lo gira 90° antes de colocarlo/g, '«⟳ 90°» lo gira antes de colocarlo').replace(/[Hh]az clic en una/g, 'Toca una').replace(/Haz clic/g, 'Toca').replace(/haz clic/g, 'toca').replace(/\bclic en\b/g, 'toca').replace(/\bclic\b/g, 'toca')
+    .replace(/ · Supr borra · M mueve · G gira · Esc quita la selección/, ' · Los botones de abajo borran o deshacen').replace(/Elige una herramienta a la izquierda/, 'Elige una herramienta')
+    .replace(/C o toca/g, '«Cerrar» o toca').replace(/ · C cierra/g, ' · «Cerrar» la cierra').replace(/\bIntro\b/g, '«Terminar»').replace(/\(Esc para cancelar\)/g, '').replace(/ \(Mayús \+ clic\)/g, ' (activa «Varias»)').replace(/ \(Ctrl\+[^)]*\)/g, '').replace(/pulsar Ctrl\+D/g, 'pulsar Duplicar').replace(/ y pulsa Ctrl\+G/g, ' y pulsa Agrupar').replace(/\bEsc\b/g, '«Cancelar»')
+    .replace(/Mueve el ratón hacia donde quieres ir y escribe la longitud/, 'Escribe la medida como @50,0 (50 a la derecha) o 50<90 (50 hacia arriba)');
+  function alto() { const v = window.visualViewport; H.style.setProperty('--alto', Math.round(v ? v.height * (v.scale || 1) : innerHeight) + 'px'); }
+  function pon() {
+    H.classList.toggle('tactil', dedo.matches);
+    if (!dedo.matches) return;
+    if (meta && !/interactive-widget/.test(meta.content)) meta.content += ', interactive-widget=resizes-content';
+    document.querySelectorAll('input[type=file][accept]').forEach(i => i.removeAttribute('accept'));
+    // el iPhone no tiene pantalla completa: fuera el botón (dentro de Google Sites sí hace falta: abre otra pestaña)
+    if (!document.fullscreenEnabled && window.top === window) document.querySelectorAll('#bPantalla,#btnFull').forEach(b => { b.hidden = true; b.style.display = 'none'; });
+  }
+  pon(); alto();
+  dedo.addEventListener && dedo.addEventListener('change', () => { pon(); window.dispatchEvent(new Event('resize')); });
+  addEventListener('resize', alto);
+  if (window.visualViewport) { visualViewport.addEventListener('resize', alto); visualViewport.addEventListener('scroll', alto); }
+  document.addEventListener('DOMContentLoaded', pon);
+  // al soltar deprisa un arrastre en un lienzo, el navegador cree que la página sigue deslizándose
+  // y se come el siguiente toque; así sabe que ese gesto no es para él
+  document.addEventListener('touchmove', function (e) {
+    if (e.cancelable && e.target.tagName === 'CANVAS' && getComputedStyle(e.target).touchAction === 'none') e.preventDefault();
+  }, { passive: false });
 })();
 
 </script>
@@ -1449,6 +1556,7 @@ function setGridBelow(below) {
 
 const view = { target: V(0, 0, 0), r: 330, theta: -105 * DEG, phi: 32 * DEG };
 let anim = null;
+const conDedo = () => !!(window.Tactil && window.Tactil.si); // móvil o tableta
 function viewDir() { const c = Math.cos(view.phi); return V(c * Math.cos(view.theta), c * Math.sin(view.theta), Math.sin(view.phi)); }
 function updateCamera() {
   const d = viewDir();
@@ -1480,7 +1588,7 @@ function animateView(to, ms = 380) {
     if (k >= 1) anim = null;
   };
 }
-function homeView() { animateView({ target: V(0, 0, 0), r: planeSize * 1.65, theta: -105 * DEG, phi: 32 * DEG }); }
+function homeView() { animateView({ target: V(0, 0, 0), r: planeSize * (conDedo() && Math.min(viewport.clientWidth, viewport.clientHeight) < 480 ? 1.15 : 1.65), theta: -105 * DEG, phi: 32 * DEG }); }
 function fitView() {
   const list = selection.length ? selection : nodes.filter(n => !n.hidden);
   let b = boxOf(list);
@@ -1738,12 +1846,15 @@ function rebuildArrow(h, R, tube) {
   }
   h.R = R; h.tube = tube;
 }
+/* con el dedo, tiradores más grandes, pero sin tapar la pieza si se ve pequeña */
+function tamPieza() { const b = selBox(); return b.getSize(V()).length() / pxAt(b.getCenter(V())); }
 function updateGizmo() {
   if (!handles.length || !selection.length) return;
   const single = selection.length === 1 ? selection[0] : null;
   const box = selBox(), C = box.getCenter(V());
   const f = single ? frameInfo(single) : null;
   const camPos = camera.position;
+  const ancho = conDedo() ? clamp(tamPieza() * .15, 7, 16) / 11 : 1;
   let topW;
   if (f) {
     const c = f.lo.clone().add(f.hi).multiplyScalar(0.5);
@@ -1758,11 +1869,11 @@ function updateGizmo() {
       const z = h.kind === 'top' ? f.hi.z : f.lo.z;
       const w = fromFrame(f, V(x, y, z));
       o.position.copy(w); o.quaternion.copy(f.q);
-      o.scale.setScalar(pxAt(w) * (h.kind === 'edge' ? 8 : 11));
+      o.scale.setScalar(pxAt(w) * (h.kind === 'edge' ? 8 : 11) * ancho);
     } else if (h.kind === 'lift') {
       const px = pxAt(topW);
       o.position.copy(topW).add(V(0, 0, px * 26));
-      o.scale.setScalar(px * 16);
+      o.scale.setScalar(px * (conDedo() ? 23 : 16));
     } else if (h.kind === 'rot') {
       const A = AXES[h.axis], [ui, vi] = PLANE_UV[h.axis], u = AXES[ui], v = AXES[vi];
       const size = box.getSize(V());
@@ -1799,10 +1910,22 @@ function pickHandle(mx, my, dedo) {
   setRay(mx, my);
   const objs = handles.filter(h => h.obj.visible).map(h => h.obj);
   const hits = raycaster.intersectObjects(objs, true);
+  // con el dedo no hace falta acertar justo: vale el tirador más cercano
+  if (dedo) {
+    const enc = pickObject(mx, my), tam = tamPieza(), lim = enc && selection.includes(enc.object.userData.node) ? clamp(tam * .13, 5, 15) : 26; // sobre la pieza manda moverla
+    let mejor = null, md = lim;
+    for (const h of handles) {
+      if (h.kind === 'rot' || !h.obj.visible) continue;
+      const p = h.obj.position.clone(); if (h.kind === 'lift') p.z += pxAt(p) * 9;
+      const [x, y] = project(p), d = Math.hypot(x - mx, y - my);
+      if (d < md) { md = d; mejor = h; }
+    }
+    if (mejor) return mejor;
+  }
   if (!hits.length) return null;
   // Encima de la propia pieza el tirador solo cuenta donde se ve dibujado: si no, en las piezas pequeñas
   // los márgenes lo tapan todo y al querer moverla se le cambia el tamaño.
-  const over = pickObject(mx, my), encima = !dedo && over && selection.includes(over.object.userData.node);
+  const over = pickObject(mx, my), encima = over && selection.includes(over.object.userData.node);
   let rot = null;
   for (const hit of hits) {
     let o = hit.object;
@@ -1889,7 +2012,7 @@ const dimEls = {};
 for (const k of Object.keys(DIM_INFO)) {
   const box = document.createElement('div');
   box.className = 'dimbox'; box.dataset.k = k;
-  box.innerHTML = `<input type="text" inputmode="decimal" spellcheck="false" autocomplete="off" aria-label="${DIM_INFO[k]}">${k === 'r' ? '<span class="u">°</span>' : ''}`;
+  box.innerHTML = `<input type="text" inputmode="${k === 'z' || k === 'r' ? 'text' : 'decimal'}" spellcheck="false" autocomplete="off" aria-label="${DIM_INFO[k]}">${k === 'r' ? '<span class="u">°</span>' : ''}`;
   dimsEl.appendChild(box);
   const input = box.querySelector('input');
   dimEls[k] = { box, input, pos: null };
@@ -2064,6 +2187,9 @@ function applyDim(k, str) {
    INTERACCIÓN CON EL RATÓN / TÁCTIL
    =================================================================== */
 const pointers = new Map();
+/* con el dedo: un dedo en el vacío gira la vista, dos la desplazan y acercan; «Varias» y «Proporcional» hacen de Mayús */
+let varias = false, proporcional = false;
+const mayus = e => e.shiftKey || (varias && e.pointerType === 'touch');
 function local(e) { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
 
 canvas.addEventListener('contextmenu', e => e.preventDefault());
@@ -2087,7 +2213,7 @@ canvas.addEventListener('pointerdown', e => {
     if (drag && drag.type === 'handle') endHandle();
     hideDims();
     const pts = [...pointers.values()];
-    drag = { type: 'touch2', d0: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y), m0: [(pts[0].x + pts[1].x) / 2, (pts[0].y + pts[1].y) / 2], theta0: view.theta, phi0: view.phi, r0: view.r };
+    drag = { type: 'touch2', d0: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y), m0: [(pts[0].x + pts[1].x) / 2, (pts[0].y + pts[1].y) / 2], theta0: view.theta, phi0: view.phi, r0: view.r, t0: view.target.clone() };
     $('#selrect').style.display = 'none';
     return;
   }
@@ -2114,7 +2240,7 @@ canvas.addEventListener('pointerdown', e => {
   const hit = pickObject(mx, my);
   if (hit) {
     const n = hit.object.userData.node;
-    if (e.shiftKey) {
+    if (mayus(e)) {
       if (selection.includes(n)) { drag = { type: 'toggle', n, x: e.clientX, y: e.clientY }; return; }
       setSelection([...selection, n]);
     } else if (!selection.includes(n)) setSelection([n]);
@@ -2123,7 +2249,11 @@ canvas.addEventListener('pointerdown', e => {
       x: e.clientX, y: e.clientY, moved: false, alt: e.altKey };
     return;
   }
-  drag = { type: 'box', x0: mx, y0: my, x: e.clientX, y: e.clientY, add: e.shiftKey, moved: false };
+  if (conDedo() && e.pointerType === 'touch' && !varias) {
+    drag = { type: 'orbit', dedo: true, x: e.clientX, y: e.clientY, theta0: view.theta, phi0: view.phi, t0: view.target.clone() };
+    return;
+  }
+  drag = { type: 'box', x0: mx, y0: my, x: e.clientX, y: e.clientY, add: mayus(e), moved: false };
 });
 
 window.addEventListener('pointermove', e => {
@@ -2153,6 +2283,7 @@ window.addEventListener('pointermove', e => {
   const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
   switch (drag.type) {
     case 'orbit':
+      if (drag.dedo && !drag.moved) { if (Math.hypot(dx, dy) < 8) break; drag.moved = true; }
       view.theta = drag.theta0 - dx * 0.008;
       view.phi = clamp(drag.phi0 + dy * 0.008, -89.9 * DEG, 89.9 * DEG);
       updateCamera(); break;
@@ -2172,12 +2303,17 @@ window.addEventListener('pointermove', e => {
       const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
       const m = [(pts[0].x + pts[1].x) / 2, (pts[0].y + pts[1].y) / 2];
       view.r = clamp(drag.r0 * drag.d0 / Math.max(d, 1), 4, 6000);
+      if (conDedo()) {
+        const p = pxAt(drag.t0), right = V().setFromMatrixColumn(camera.matrixWorld, 0), up = V().setFromMatrixColumn(camera.matrixWorld, 1);
+        view.target.copy(drag.t0).addScaledVector(right, -(m[0] - drag.m0[0]) * p).addScaledVector(up, (m[1] - drag.m0[1]) * p);
+        updateCamera(); break;
+      }
       view.theta = drag.theta0 - (m[0] - drag.m0[0]) * 0.008;
       view.phi = clamp(drag.phi0 + (m[1] - drag.m0[1]) * 0.008, -89.9 * DEG, 89.9 * DEG);
       updateCamera(); break;
     }
     case 'move': {
-      if (!drag.moved && Math.hypot(dx, dy) < 3) return;
+      if (!drag.moved && Math.hypot(dx, dy) < (e.pointerType === 'touch' ? 8 : 3)) return;
       if (!drag.moved) {
         drag.moved = true;
         if (drag.alt) { // Alt + arrastrar: deja una copia
@@ -2218,7 +2354,8 @@ window.addEventListener('pointerup', e => {
   switch (drag.type) {
     case 'touch2': if (pointers.size >= 1) return; break;
     case 'move': if (drag.changed) commit(); break;
-    case 'toggle': if (Math.hypot(dx, dy) < 4) setSelection(selection.filter(s => s !== drag.n)); break;
+    case 'orbit': if (drag.dedo && !drag.moved) setSelection([]); break; // toque en el vacío: quita la selección
+    case 'toggle': if (Math.hypot(dx, dy) < (e.pointerType === 'touch' ? 12 : 4)) setSelection(selection.filter(s => s !== drag.n)); break;
     case 'box': {
       $('#selrect').style.display = 'none';
       if (drag.moved) {
@@ -2346,7 +2483,7 @@ function handleMove(e, mx, my) {
       if (h.ax[0]) { ks.push(resizeAxis(lo, hi, lo0, hi0, 0, h.ax[0], d.x, e.altKey)); driven.push(0); }
       if (h.ax[1]) { ks.push(resizeAxis(lo, hi, lo0, hi0, 1, h.ax[1], d.y, e.altKey)); driven.push(1); }
     }
-    if (e.shiftKey) { // proporcional
+    if (e.shiftKey || proporcional) { // proporcional
       const k = ks.reduce((a, b) => Math.abs(b - 1) > Math.abs(a - 1) ? b : a, 1);
       for (let i = 0; i < 3; i++) {
         const s = (hi0.getComponent(i) - lo0.getComponent(i)) * k;
@@ -2415,6 +2552,18 @@ function applyBox(n, d, lo, hi) {
   refreshMesh(n);
 }
 
+/* ---------- botones que solo salen con el dedo ---------- */
+function ponerDedo() {
+  $('#dedoCancelar').hidden = !(alignMode || (placing && placing.clickMode));
+  $('#tVarias').classList.toggle('on', varias); $('#tVarias').setAttribute('aria-pressed', varias);
+  $('#tProp').classList.toggle('on', proporcional); $('#tProp').setAttribute('aria-pressed', proporcional);
+}
+$('#tVarias').addEventListener('click', () => { varias = !varias; ponerDedo(); if (varias) { $('#inspector').classList.add('plegado'); toast('Toca las formas que quieras juntar, o arrastra un recuadro'); } }); // plegado: que el panel no tape las piezas
+$('#tProp').addEventListener('click', () => { proporcional = !proporcional; ponerDedo(); if (proporcional) toast('Al estirar se mantienen las proporciones'); });
+$('#tBajar').addEventListener('click', () => { if (selection.length) dropToPlane(); else toast('Toca antes una forma'); });
+$('#dedoCancelar').addEventListener('click', () => { if (placing) cancelPlacing(); else exitAlign(); ponerDedo(); });
+$('#inspector').addEventListener('click', e => { if (conDedo() && e.target.closest('.insp-h .t')) $('#inspector').classList.toggle('plegado'); });
+
 /* ===================================================================
    COLOCAR FORMAS DESDE LA BIBLIOTECA
    =================================================================== */
@@ -2454,18 +2603,18 @@ function onPlacingMove(e, mx, my) {
 function onPlacingUp(e) {
   if (placing.clickMode) return;
   if (overCanvas(e) && placing.moved) { const [mx, my] = local(e); updatePlacing(mx, my); finishPlacing(); }
-  else if (!placing.moved) { placing.clickMode = true; toast('Haz clic en el plano para colocar la forma (Esc para cancelar)'); }
+  else if (!placing.moved) { placing.clickMode = true; ponerDedo(); toast('Haz clic en el plano para colocar la forma (Esc para cancelar)'); }
   else cancelPlacing();
 }
 function finishPlacing() {
   const n = placing.node;
-  placing = null;
+  placing = null; ponerDedo();
   if (n._mesh) n._mesh.visible = true;
   setSelection([n]);
   commit();
 }
 function cancelPlacing() {
-  const n = placing.node;
+  const n = placing.node; $('#dedoCancelar').hidden = true;
   placing = null;
   nodes = nodes.filter(x => x !== n);
   disposeGeo(n);
@@ -2660,7 +2809,7 @@ function enterAlign() {
   }
   const kb = new THREE.Box3Helper(new THREE.Box3(), 0xff5a1f); kb.material = AL.key; kb.renderOrder = 1003; kb.visible = false;
   alignGizmo.add(kb); alignMode.keyBox = kb;
-  buildHandles();
+  buildHandles(); ponerDedo();
   $('#tAlign').classList.add('on');
   $('#alignHint').style.display = '';
   dirty = true;
@@ -2670,7 +2819,7 @@ function exitAlign() {
   alignUnpreview();
   alignGizmo.traverse(o => { if (o.isLine && o !== alignMode.keyBox && o.geometry) o.geometry.dispose(); });
   alignGizmo.clear();
-  alignMode = null;
+  alignMode = null; ponerDedo();
   $('#tAlign').classList.remove('on');
   $('#alignHint').style.display = 'none';
   canvas.style.cursor = 'default';
@@ -2691,8 +2840,8 @@ function updateAlignGizmo() {
       : d.axis === 1 ? V(x0, at(B, d.where, 1), B.min.z)
         : V(x1, y0, at(B, d.where, 2));
     const s = pxAt(p);
-    d.mesh.position.copy(p); d.mesh.scale.setScalar(s * 6);
-    d.pick.position.copy(p); d.pick.scale.setScalar(s * 12);
+    d.mesh.position.copy(p); d.mesh.scale.setScalar(s * (conDedo() ? 9 : 6));
+    d.pick.position.copy(p); d.pick.scale.setScalar(s * (conDedo() ? 20 : 12));
     d.mesh.material = A.hover === d ? AL.hover : AL.dot;
   }
   const ends = [[V(B.min.x, y0, B.min.z), V(B.max.x, y0, B.min.z)], [V(x0, B.min.y, B.min.z), V(x0, B.max.y, B.min.z)], [V(x1, y0, B.min.z), V(x1, y0, B.max.z)]];
@@ -2774,6 +2923,7 @@ function redo() { if (drag) return; flush(); if (!redoStack.length) return; undo
 const insp = $('#inspector');
 let inspFields = {};
 function nodeLabel(n) { return n.kind === 'group' ? (n.hole ? 'Grupo (agujero)' : 'Grupo') : n.kind === 'mesh' ? 'Modelo importado' : Shapes.defs[n.type].label; }
+if (matchMedia('(pointer:coarse) and (max-width:900px), (pointer:coarse) and (max-height:480px)').matches) $('#inspector').classList.add('plegado'); // en pantallas pequeñas empieza plegado, para no tapar la pieza
 function buildInspector() {
   inspFields = {};
   if (!selection.length || (placing && !placing.shown)) { insp.hidden = true; return; }
@@ -3042,6 +3192,7 @@ window.addEventListener('keydown', e => {
    GUARDAR, ABRIR, EXPORTAR E IMPORTAR
    =================================================================== */
 function toast(msg) {
+  if (window.Tactil) msg = window.Tactil.texto(msg);
   const t = $('#toast'); t.textContent = msg; t.classList.add('show');
   clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2600);
 }
@@ -3402,6 +3553,7 @@ function render() {
    INICIO
    =================================================================== */
 function init() {
+  if (conDedo() && Math.min(innerWidth, innerHeight) < 480) view.r = 230; // en el móvil, más cerca
   buildGrid();
   buildLibrary();
   resize();
